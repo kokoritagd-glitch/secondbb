@@ -1,0 +1,237 @@
+
+<style>
+  .guide-wrap { padding: 16px 0; font-size: 15px; }
+  .tab-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 7px 16px; border-radius: 20px; border: 1px solid var(--color-border-secondary);
+    background: transparent; color: var(--color-text-secondary); cursor: pointer;
+    font-size: 13px; font-family: var(--font-sans); transition: all .18s;
+  }
+  .tab-btn.active {
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-primary);
+    font-weight: 500;
+  }
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  /* 용어 카드 */
+  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .term-card {
+    border: 1px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 12px 14px;
+    background: var(--color-background-secondary);
+  }
+  .term-en { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .term-ko { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 5px; }
+  .term-desc { font-size: 12px; color: var(--color-text-tertiary); line-height: 1.5; }
+
+  /* 팁 아이템 */
+  .tip-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border-tertiary);
+    background: var(--color-background-secondary);
+    margin-bottom: 8px;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .tip-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .tip-body { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+
+  /* 점수 카드 */
+  .score-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .score-table th { text-align: left; padding: 8px 10px; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-tertiary); }
+  .score-table td { padding: 10px 10px; border-bottom: 1px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: middle; }
+  .score-table tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 500;
+  }
+  .badge-eagle { background: #faeeda; color: #633806; }
+  .badge-birdie { background: #eaf3de; color: #27500a; }
+  .badge-par { background: #e6f1fb; color: #0c447c; }
+  .badge-bogey { background: #fbeaf0; color: #72243e; }
+  .badge-double { background: #fcebeb; color: #791f1f; }
+  .note-box {
+    margin-top: 14px; padding: 10px 14px;
+    border-radius: var(--border-radius-md);
+    border-left: 3px solid var(--color-border-secondary);
+    background: var(--color-background-secondary);
+    font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;
+  }
+</style>
+
+<div class="guide-wrap">
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="show('terms', this)">📖 기본 용어</button>
+    <button class="tab-btn" onclick="show('tips', this)">💡 초보 팁</button>
+    <button class="tab-btn" onclick="show('score', this)">📊 점수 용어</button>
+  </div>
+
+  <!-- 기본 용어 -->
+  <div id="terms" class="section visible">
+    <div class="term-grid">
+      <div class="term-card">
+        <div class="term-en">Address</div>
+        <div class="term-ko">어드레스</div>
+        <div class="term-desc">공을 치기 전 준비 자세. 그립·스탠스·정렬을 잡는 단계.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Grip</div>
+        <div class="term-ko">그립</div>
+        <div class="term-desc">클럽을 잡는 방법. 오버래핑·인터로킹·베이스볼 세 가지 방식이 있음.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Stance</div>
+        <div class="term-ko">스탠스</div>
+        <div class="term-desc">발의 너비와 위치. 보통 어깨너비로 벌리고 공과의 거리를 잡음.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Backswing</div>
+        <div class="term-ko">백스윙</div>
+        <div class="term-desc">클럽을 뒤로 들어올리는 동작. 어깨 회전이 핵심.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Downswing</div>
+        <div class="term-ko">다운스윙</div>
+        <div class="term-desc">백스윙 후 공을 향해 클럽을 내리는 동작.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Follow Through</div>
+        <div class="term-ko">팔로우 스루</div>
+        <div class="term-desc">임팩트(공을 치는 순간) 이후의 마무리 스윙 동작.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Impact</div>
+        <div class="term-ko">임팩트</div>
+        <div class="term-desc">클럽 헤드가 공과 만나는 순간. 모든 스윙의 핵심 순간.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Fairway</div>
+        <div class="term-ko">페어웨이</div>
+        <div class="term-desc">홀의 중앙 잔디 구역. 여기 공을 보내는 게 이상적.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Rough</div>
+        <div class="term-ko">러프</div>
+        <div class="term-desc">페어웨이 양옆 긴 풀 구역. 여기 들어가면 치기 어려워짐.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Green</div>
+        <div class="term-ko">그린</div>
+        <div class="term-desc">퍼팅하는 짧게 깎인 잔디 구역. 홀컵이 여기 있음.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Bunker</div>
+        <div class="term-ko">벙커</div>
+        <div class="term-desc">모래 웅덩이 장애물. 들어가면 탈출에 집중해야 함.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-en">Par</div>
+        <div class="term-ko">파</div>
+        <div class="term-desc">각 홀에 정해진 기준 타수. 보통 3·4·5파 홀이 있음.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 초보 팁 -->
+  <div id="tips" class="section">
+    <div class="tip-item">
+      <div class="tip-icon">🎯</div>
+      <div>
+        <div class="tip-title">중량은 나중, 리듬이 먼저</div>
+        <div class="tip-body">세게 치려고 하면 자세가 무너져요. 웨이트에서 중량보다 자세 먼저인 것처럼, 골프도 거리보다 리듬감 있는 스윙이 먼저예요.</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">👀</div>
+      <div>
+        <div class="tip-title">임팩트까지 공에서 눈 떼지 않기</div>
+        <div class="tip-body">공이 어디 갔는지 확인하고 싶어서 고개를 드는 순간 임팩트가 틀어져요. 팔로우 스루까지 공이 있던 자리를 보세요.</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">💪</div>
+      <div>
+        <div class="tip-title">팔이 아니라 어깨로 치기</div>
+        <div class="tip-body">팔로 치면 힘이 분산되고 방향이 불안정해져요. 어깨 회전을 크게 하면 팔은 자연스럽게 따라와요. 프로가 "어깨를 돌려라"고 한 이유예요.</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🧘</div>
+      <div>
+        <div class="tip-title">무릎 살짝 굽히고, 허리는 펴기</div>
+        <div class="tip-body">스쿼트 어드레스 자세와 비슷해요. 엉덩이를 살짝 뒤로 빼고 무릎 살짝 굽히면 자연스러운 각도가 나와요.</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">📵</div>
+      <div>
+        <div class="tip-title">유튜브 & 주변 조언 당분간 차단</div>
+        <div class="tip-body">초보 때 여러 정보를 동시에 접하면 오히려 혼란스러워요. 레슨 프로의 지도 한 가지에만 집중하는 게 훨씬 빠른 성장의 지름길이에요.</div>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🔄</div>
+      <div>
+        <div class="tip-title">반복이 전부</div>
+        <div class="tip-body">PT처럼 몸이 기억할 때까지 반복하는 게 골프도 정답이에요. 처음엔 느리고 짧게, 리듬만 살리면서 반복하면 됩니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 점수 용어 -->
+  <div id="score" class="section">
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th>이름</th>
+          <th>파 대비</th>
+          <th>의미</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-eagle">Eagle</span></td>
+          <td>−2타</td>
+          <td>파보다 2타 적게. 매우 잘 친 것.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-birdie">Birdie</span></td>
+          <td>−1타</td>
+          <td>파보다 1타 적게. 잘 친 것.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-par">Par</span></td>
+          <td>0타</td>
+          <td>기준 타수와 동일. 표준 성적.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-bogey">Bogey</span></td>
+          <td>+1타</td>
+          <td>파보다 1타 많게. 초보엔 흔함.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-double">Double Bogey</span></td>
+          <td>+2타</td>
+          <td>파보다 2타 많게. 초보엔 자주 있음.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note-box">
+      💡 초보 때는 <strong>파</strong>보다 <strong>보기</strong>를 목표로 하는 게 현실적이에요. 18홀 기준 파가 72타면, 90타대(보기 플레이)가 입문 단계의 첫 목표!
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
